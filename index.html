@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0d0d1a">
+<title>🎄 Felices Fiestas</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="styles.css">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
+<script src="script.js" defer></script>
+
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Felices%20Fiestas%22%2C%22short_name%22%3A%22Navidad%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230d0d1a%22%2C%22theme_color%22%3A%22%230d0d1a%22%7D">
+</head>
+<body class="theme-classic">
+
+<div class="lights" id="lights" aria-hidden="true"></div>
+
+<div class="container">
+  <h1 id="mainTitle">🎄 Felices Fiestas 🎁</h1>
+  <p class="subtitle" id="subtitle">Cuenta atrás para las fiestas más mágicas del año</p>
+
+  <!-- ===== TOOLBAR ===== -->
+  <div class="toolbar" role="toolbar" aria-label="Barra de herramientas de la aplicación">
+    <div class="theme-switcher" role="group" aria-label="Selector de tema visual">
+      <button class="theme-swatch swatch-classic active" data-theme="classic"
+              aria-label="Tema Clásico navideño (rojo y verde)" aria-pressed="true" title="Tema Clásico"></button>
+      <button class="theme-swatch swatch-winter" data-theme="winter"
+              aria-label="Tema Invernal (azul y blanco)" aria-pressed="false" title="Tema Invernal"></button>
+      <button class="theme-swatch swatch-neon" data-theme="neon"
+              aria-label="Tema Neón (magenta y cian)" aria-pressed="false" title="Tema Neón"></button>
+      <button class="theme-swatch swatch-warm" data-theme="warm"
+              aria-label="Tema Cálido (naranja y ámbar)" aria-pressed="false" title="Tema Cálido"></button>
+      <button class="theme-swatch swatch-minimal" data-theme="minimal"
+              aria-label="Tema Minimalista (blanco y dorado)" aria-pressed="false" title="Tema Minimal"></button>
+    </div>
+
+    <button class="btn" id="musicBtn" aria-label="Activar o desactivar música de fondo"
+            aria-pressed="false" title="Música">🔇 Música</button>
+    <button class="btn" id="treeBtn" aria-label="Ver árbol navideño animado" title="Ver árbol">🎄 Árbol</button>
+    <button class="btn" id="newYearBtn" aria-label="Activar Modo Nochevieja a pantalla completa" title="Modo Nochevieja">🎆 Nochevieja</button>
+    <button class="btn" id="personalizeBtn" aria-label="Personalizar invitación navideña" title="Personalizar invitación">✏️ Personalizar</button>
+    <button class="btn" id="fullscreenBtn" aria-label="Activar o salir de pantalla completa" title="Pantalla completa">⛶ Pantalla completa</button>
+    <button class="btn" id="shareBtn" aria-label="Compartir felicitación navideña" title="Compartir">📤 Compartir</button>
+  </div>
+
+  <div class="location" id="location" aria-live="polite">
+    <span class="flag" id="flag" aria-hidden="true">🌍</span>
+    <span id="countryName">Detectando ubicación...</span>
+  </div>
+
+  <div class="clock" id="localClock" aria-live="off">--:--:--</div>
+
+  <div class="countdowns">
+    <div class="card christmas" data-tilt>
+      <h2>🎅 Navidad</h2>
+      <div class="timer" id="christmasTimer" role="timer" aria-label="Cuenta atrás para Navidad">
+        <div class="unit"><span class="num" id="cDays">00</span><span class="label">Días</span></div>
+        <div class="unit"><span class="num" id="cHours">00</span><span class="label">Horas</span></div>
+        <div class="unit"><span class="num" id="cMins">00</span><span class="label">Min</span></div>
+        <div class="unit"><span class="num" id="cSecs">00</span><span class="label">Seg</span></div>
+      </div>
+      <div class="status" id="christmasStatus">🎉 ¡Feliz Navidad! 🎄</div>
+    </div>
+
+    <div class="card newyear" data-tilt>
+      <h2>🎆 Año Nuevo</h2>
+      <div class="timer" id="newyearTimer" role="timer" aria-label="Cuenta atrás para Año Nuevo">
+        <div class="unit"><span class="num" id="nDays">00</span><span class="label">Días</span></div>
+        <div class="unit"><span class="num" id="nHours">00</span><span class="label">Horas</span></div>
+        <div class="unit"><span class="num" id="nMins">00</span><span class="label">Min</span></div>
+        <div class="unit"><span class="num" id="nSecs">00</span><span class="label">Seg</span></div>
+      </div>
+      <div class="status" id="newyearStatus">🎉 ¡Feliz Año Nuevo! 🎆</div>
+    </div>
+  </div>
+
+  <!-- ===== CALENDARIO DE ADVIENTO ===== -->
+  <div class="advent-calendar">
+    <h3>🎄 Calendario de Adviento</h3>
+    <p class="advent-subtitle">Abre una ventana cada día hasta Navidad</p>
+    <div class="advent-grid" id="adventGrid" role="grid" aria-label="Calendario de adviento con 24 ventanas"></div>
+    <p class="advent-progress">
+      Ventanas abiertas: <span class="count" id="adventCount">0</span> / 24
+    </p>
+    <button class="advent-reset" id="adventReset" aria-label="Reiniciar calendario de adviento">↺ Reiniciar calendario</button>
+  </div>
+
+  <!-- ===== CARRUSEL ===== -->
+  <div class="carousel-section">
+    <h3>💫 Palabras que llenan el alma</h3>
+    <div class="carousel" id="carousel" role="region" aria-label="Carrusel de mensajes de aliento">
+      <button class="carousel-nav prev" id="carouselPrev" aria-label="Mensaje anterior">‹</button>
+      <button class="carousel-nav next" id="carouselNext" aria-label="Mensaje siguiente">›</button>
+    </div>
+    <div class="carousel-dots" id="carouselDots" role="tablist" aria-label="Indicadores del carrusel"></div>
+  </div>
+
+  <div class="typed-container">
+    <div class="typed-text">
+      <span id="typedOutput"></span><span class="typed-cursor" aria-hidden="true"></span>
+    </div>
+  </div>
+
+  <div class="world-clocks">
+    <h3>🌍 Reloj mundial navideño</h3>
+    <div class="clocks-grid" id="clocksGrid"></div>
+  </div>
+
+  <!-- ===== INVITACIÓN ===== -->
+  <div class="invitation" id="invitationCard">
+    <h3>💌 Invitación Navideña</h3>
+    <div class="invitation-content">
+      <p>De parte de: <span class="sender" id="senderDisplay">Adalit Ticona (Rabbit)</span></p>
+      <p>Para: <span class="receiver" id="receiverDisplay">Amigo/a especial</span></p>
+      <span class="message-text" id="messageDisplay">"Que esta Navidad llene tu hogar de amor, paz y alegría."</span>
+    </div>
+    <div class="invitation-actions">
+      <button class="btn" id="exportImageBtn" aria-label="Descargar invitación como imagen PNG" title="Descargar como imagen">
+        📸 Descargar como imagen
+      </button>
+    </div>
+  </div>
+
+  <p class="footer">
+    Hecho con ❤️ para celebrar la Navidad · Desarrollado por <span class="dev">Adalit Ticona (Rabbit)</span>
+  </p>
+</div>
+
+<!-- ===== MODAL PERSONALIZAR ===== -->
+<div class="modal-overlay" id="personalizeModal" role="dialog" aria-modal="true" aria-labelledby="personalizeTitle">
+  <div class="modal">
+    <h3 id="personalizeTitle">✏️ Personalizar invitación</h3>
+    <label for="senderInput">¿Quién envía?</label>
+    <input type="text" id="senderInput" placeholder="Tu nombre" maxlength="40">
+    <label for="receiverInput">¿A quién se envía?</label>
+    <input type="text" id="receiverInput" placeholder="Nombre del destinatario" maxlength="40">
+    <label for="messageInput">Mensaje navideño</label>
+    <textarea id="messageInput" maxlength="150" placeholder="Escribe tu mensaje..."></textarea>
+    <div class="btn-row">
+      <button class="btn" id="cancelPersonalize" aria-label="Cancelar personalización">Cancelar</button>
+      <button class="btn primary" id="savePersonalize" aria-label="Guardar personalización">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ÁRBOL OVERLAY ===== -->
+<div id="treeOverlay" role="dialog" aria-modal="true" aria-label="Felicitación de Navidad con árbol animado">
+  <div class="tree-container" id="treeContainer">
+    <svg class="tree-svg" viewBox="0 0 340 420" aria-hidden="true">
+      <g class="star-svg" transform="translate(170, 35)">
+        <polygon points="0,-22 6,-7 22,-7 9,3 14,19 0,10 -14,19 -9,3 -22,-7 -6,-7"
+                 fill="#ffd93d" stroke="#fff" stroke-width="1"/>
+      </g>
+      <polygon class="tree-fill" points="170,60 240,160 100,160"/>
+      <polygon class="tree-fill" points="170,120 260,240 80,240"/>
+      <polygon class="tree-fill" points="170,190 280,340 60,340"/>
+      <path class="tree-path" d="M170 60 L240 160 L100 160 Z
+                                   M170 120 L260 240 L80 240 Z
+                                   M170 190 L280 340 L60 340 Z"/>
+      <rect class="trunk-svg" x="145" y="340" width="50" height="70" rx="4"/>
+      <g id="treeLights"></g>
+    </svg>
+  </div>
+  <div class="tree-message" id="treeMessage">¡Feliz Navidad!</div>
+  <button class="close-btn" id="closeTreeBtn" aria-label="Cerrar animación del árbol">Cerrar</button>
+</div>
+
+<!-- ===== MODO NOCHEVIEJA OVERLAY ===== -->
+<div id="newYearOverlay" role="dialog" aria-modal="true" aria-label="Cuenta atrás de Nochevieja a pantalla completa">
+  <button class="ny-close" id="nyClose" aria-label="Cerrar Modo Nochevieja" title="Cerrar (Esc)">✕</button>
+  <div class="ny-bg-glow" aria-hidden="true"></div>
+  <div class="ny-content">
+    <div class="ny-year-label" id="nyYearLabel">Año 2025 → 2026</div>
+    <div class="ny-title">🎆 ¡Feliz Año Nuevo! 🎆</div>
+    <div class="ny-seconds-wrap">
+      <div class="ny-seconds" id="nySeconds" aria-live="off">00</div>
+      <div class="ny-seconds-label">segundos</div>
+    </div>
+    <div class="ny-info">
+      <div class="row">
+        <span>⏳ Faltan:</span>
+        <span class="value" id="nyDays">0</span><span>días</span>
+        <span class="value" id="nyHours">00</span><span>horas</span>
+        <span class="value" id="nyMins">00</span><span>min</span>
+      </div>
+      <div class="row">
+        <span>🕐 Hora local:</span>
+        <span class="value" id="nyClock">--:--:--</span>
+      </div>
+    </div>
+    <div class="ny-message" id="nyMessage">
+      "Que el nuevo año te traiga salud, amor, éxito y momentos inolvidables."
+    </div>
+  </div>
+</div>
+
+<canvas id="fireworksCanvas" aria-hidden="true"></canvas>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+</body>
+</html>
